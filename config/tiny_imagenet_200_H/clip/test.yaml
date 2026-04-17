@@ -1,0 +1,27 @@
+work_dir: ./result_new/tiny_imagenet_200_H/clip/test
+
+
+# feeder
+feeder: feeder.tiny_imagenet.Tiny_ImageNet_OSR
+feeder_args:
+  dataroot: /hy-tmp/dataset
+  debug: False
+  batch_size: 32
+  img_size: 224
+
+model_args:
+  clip_model_path: /hy-tmp/checkpoints/ViT-B-16.pt
+
+
+device: [0]
+
+
+
+
+
+
+
+
+
+
+

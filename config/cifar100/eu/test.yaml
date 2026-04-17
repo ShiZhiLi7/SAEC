@@ -1,0 +1,30 @@
+work_dir: ./test_result/cifar100
+
+
+# feeder
+feeder: feeder.cifar100.CIFAR100_OSR
+feeder_args:
+  dataroot: F:\data\CLIP\cifar100
+  debug: False
+  batch_size: 32
+  img_size: 224
+  shot: True
+
+model: model.eu_v2.CustomCLIP
+model_args:
+  clip_model_path: ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 30
+  num_open_prompts: 50
+  n_components: 100
+
+weights: ./new_result/cifar100/eu/n16_o30_N50_pca100_7502.pt
+
+
+
+
+
+
+
+
+

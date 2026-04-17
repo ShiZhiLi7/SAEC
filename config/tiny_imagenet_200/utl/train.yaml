@@ -1,0 +1,40 @@
+
+work_dir: ./new_result/tiny_imagenet_200/utl/train_shot2
+seed: 1
+
+# feeder
+feeder: feeder.tiny_imagenet.Tiny_ImageNet_OSR
+feeder_args:
+  dataroot: /hy-tmp/dataset
+  debug: False
+  batch_size: 32
+  img_size: 224
+  shot: True
+  
+model: model.utl.CustomCLIP
+model_args:
+  clip_model_path: /hy-tmp/checkpoints/ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 5
+  num_open_prompts: 50
+  pca_n_components: 100
+
+
+
+# optim
+optimizer: SGD
+weight_decay: 0.0005
+base_lr: 0.002
+step: [50, 60]
+
+
+# training
+num_epoch: 30
+device: [0]
+lambda_ratio: 0.9
+logit_scale: False
+
+
+
+
+

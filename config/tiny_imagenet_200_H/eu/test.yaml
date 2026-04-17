@@ -1,0 +1,30 @@
+work_dir: ./result/cifar100/utl/test
+
+
+# feeder
+feeder: feeder.cifar100.CIFAR100_OSR
+feeder_args:
+  dataroot: /hy-tmp/datasets
+  debug: False
+  batch_size: 32
+  img_size: 224
+
+model: model.utl.CustomCLIP
+model_args:
+  clip_model_path: /hy-tmp/checkpoint/ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 30
+  num_open_prompts: 50
+  pca_n_components: 100
+
+# weights: ./result/cifar100/utl/train/n16_o30_N50_pca100_88126.pt
+
+
+
+
+
+
+
+
+
+

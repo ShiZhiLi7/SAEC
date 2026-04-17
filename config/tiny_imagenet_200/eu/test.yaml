@@ -1,0 +1,30 @@
+work_dir: ./test_result/tiny_imagenet_200
+
+
+# feeder
+feeder: feeder.tiny_imagenet.Tiny_ImageNet_OSR
+feeder_args:
+  dataroot: F:\data\CLIP
+  debug: False
+  batch_size: 32
+  img_size: 224
+  shot: True
+
+model: model.eu_v2.CustomCLIP
+model_args:
+  clip_model_path: ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 5
+  num_open_prompts: 50
+  n_components: 100
+
+weights: ./new_result/tiny_imagenet_200/eu/train_shot8/n16_o5_N50_pca100.pt
+
+
+
+
+
+
+
+
+

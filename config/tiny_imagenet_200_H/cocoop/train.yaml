@@ -1,0 +1,38 @@
+
+work_dir: ./new_result/tiny_imagenet_200_H/cocoop/train_shot2
+seed: 1
+
+# feeder
+feeder: feeder.tiny_imagenet.Tiny_ImageNet_OSR
+feeder_args:
+  dataroot: /hy-tmp/dataset
+  debug: False
+  batch_size: 32
+  img_size: 224
+  shot: True
+  
+model: model.cocoop.CustomCLIP
+model_args:
+  clip_model_path: /hy-tmp/checkpoints/ViT-B-16.pt
+  n_ctx: 16
+
+
+
+
+# optim
+optimizer: SGD
+weight_decay: 0.0005
+base_lr: 0.002
+step: [50, 60]
+
+
+# training
+num_epoch: 30
+device: [0]
+logit_scale: False  
+
+
+
+
+
+

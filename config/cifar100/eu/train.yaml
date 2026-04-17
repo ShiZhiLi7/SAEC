@@ -1,0 +1,40 @@
+
+work_dir: ./new_result/cifar100/eu_v2/train
+seed: 1
+
+# feeder
+feeder: feeder.cifar100.CIFAR100_OSR
+feeder_args:
+  dataroot: /hy-tmp/dataset
+  debug: False
+  batch_size: 32
+  img_size: 224
+  shot: True
+
+model: model.eu_v2.CustomCLIP
+model_args:
+  clip_model_path: /hy-tmp/checkpoints/ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 30
+  num_open_prompts: 50
+  pca_n_components: 100
+
+
+
+
+# optim
+optimizer: SGD
+weight_decay: 0.0005
+base_lr: 0.002
+step: [150, 160]
+
+
+# training
+num_epoch: 50
+device: [0]
+
+
+
+
+
+

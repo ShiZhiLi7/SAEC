@@ -1,0 +1,30 @@
+work_dir: ./result/tiny_imagenet_200/cocoop/test
+
+
+# feeder
+feeder: feeder.tiny_imagenet.Tiny_ImageNet_OSR
+feeder_args:
+  dataroot: /hy-tmp/datasets
+  debug: False
+  batch_size: 32
+  img_size: 224
+
+model: model.cocoop.CustomCLIP
+model_args:
+  clip_model_path: /hy-tmp/checkpoint/ViT-B-16.pt
+  n_ctx: 16
+  o_ctx: 30
+  num_open_prompts: 50
+  pca_n_components: 100
+
+# weights: ./result/cifar100/cocoop/train/n16_o30_N50_pca100_88126.pt
+
+
+
+
+
+
+
+
+
+
